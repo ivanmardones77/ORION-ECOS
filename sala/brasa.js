@@ -18,7 +18,7 @@ export class Brasa{constructor(g,P,I,W,ini=0){Object.assign(this,{g,P,I,W});this
  hiere(d,s){const g=this.g,P=this.P;if(this.esq>0||P.inv>0||this.st==='corte'||this.st==='gran'||this.st==='tajo')return;this.cad=0;this.V=Math.min(this.V,14);this.vx=-6*s;g.hiere(d,-s);if(P.st!=='muerto')P.st='vuelo';}
  paso(dt){const g=this.g,P=this.P,I=this.I,c=P.c,r=g.rnd;this.t+=dt;this.ts+=dt;P.inv-=dt;this.esq-=dt;P.en=100;for(const k of['salto','rueda','sable','canon'])I[k]=Math.max(0,(I[k]||0)-dt);
   if(P.st==='muerto'){this.V*=Math.exp(-dt*.6);this.vy-=dt*9;P.y+=this.vy*dt;P.t+=dt;c.incl=(c.incl||0)-dt*5;}
-  const vivo=P.st!=='muerto',V1=this.fr?this.fr.fase>1?this.V:22:22+Math.min(this.cad,30)*.15;if(vivo)this.V+=(V1-this.V)*(1-Math.exp(-dt*1.6));this.cx+=this.V*dt;this.dist+=this.V*dt;/* puntos de control */if(vivo)for(const d of[395,790,1160])if(this.dist>d&&this.pc<d)this.pc=d;
+  const vivo=P.st!=='muerto',V1=this.fr?this.fr.fase>1?this.V:22:22+Math.min(this.cad,30)*.15;if(vivo)this.V+=(V1-this.V)*(1-Math.exp(-dt*1.6));this.cx+=this.V*dt;this.dist+=this.V*dt;/* puntos de control */if(vivo)for(const d of[395,790,1160])if(this.dist>d&&this.pc<d){this.pc=d;g.radio('mo');}
   /* guion */while(this.i<GUION.length&&this.dist>GUION[this.i][0])this.oleada(...GUION[this.i++].slice(1));if(!this.fr&&!this.fin&&this.dist>FIN&&!this.E.some(e=>e.k==='canonera'))this.torre();if(this.fr)this.pasoF(dt);
   let py=P.y+1;if(vivo){/* ---- control ---- */
    if(this.st==='vuela'){const e=this.t<.9?1:I.x;this.vx+=(e*12.5-this.vx)*(1-Math.exp(-dt*11));this.vy+=(I.vy*10.5-this.vy)*(1-Math.exp(-dt*11));
@@ -59,7 +59,7 @@ export class Brasa{constructor(g,P,I,W,ini=0){Object.assign(this,{g,P,I,W});this
    if(Math.abs(b.x)>16||b.y<-3||b.y>14)b.l=0;}this.B=this.B.filter(b=>b.l>0);}
  /* ---- la torre del Coro: Orion frena delante, corta cinco nudos de abajo arriba y la parte al bies ---- */
  torre(){const g=this.g,{G,m}=this.W.torre(),F=this.fr={t:0,n:[],fase:0,G,m,X:this.cx+62,ol:4};G.position.set(F.X,Y0,-5.2);g.sc.add(G);
-  [[-2,-4.2],[.9,-2.3],[-1.7,0],[.8,2.2],[-1,4.1]].forEach(([x,y])=>{const o=new T.Mesh(new T.OctahedronGeometry(.62),new T.MeshBasicMaterial({color:new T.Color(6,1.1,3)}));o.position.set(x,y,4.6);G.add(o);F.n.push({x,y,o,hp:4});});g.banda('La torre del Coro','Rompe los cinco nudos');g.son('bossWarn',1);}
+  [[-2,-4.2],[.9,-2.3],[-1.7,0],[.8,2.2],[-1,4.1]].forEach(([x,y])=>{const o=new T.Mesh(new T.OctahedronGeometry(.62),new T.MeshBasicMaterial({color:new T.Color(6,1.1,3)}));o.position.set(x,y,4.6);G.add(o);F.n.push({x,y,o,hp:4});});g.banda('La torre del Coro','Rompe los cinco nudos');g.radio('je');g.son('bossWarn',1);}
  pasoF(dt){const g=this.g,F=this.fr;F.t+=dt;const viv=F.n.filter(n=>n.hp>0),rx=F.X-this.cx;
   if(F.fase<2)/* frena hasta quedarse delante */this.V=Math.min(this.V,Math.max(0,(rx-4.6)*1.5));
   if(!F.fase){for(const n of viv){if(!n.e){n.e={k:'nudo',G:n.o,rx:0,ry:0,t:1,r:.8,hp:n.hp,n};this.E.push(n.e);}const e=n.e;e.rx=rx+n.x;e.ry=Y0+n.y;n.o.rotation.y+=dt*2.4;n.o.scale.setScalar(1+.14*Math.sin(F.t*7+n.x));}
