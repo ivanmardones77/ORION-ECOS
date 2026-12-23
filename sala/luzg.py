@@ -1,0 +1,6 @@
+exec(open('prueba.py').read().split("    S(30);F('menu')")[0].replace("with sync_playwright() as p:","p=sync_playwright().start()\nif 1:"))
+J=lambda c:g.evaluate(c)
+J("()=>{__S.empieza(2,2);const L=__S.lib();L.P.x=94;L.cam0.x=95}");S(170);J("()=>{const L=__S.lib(),[a,b]=L.E;L.P.inv=9;a.x=L.P.x+3;b.x=L.P.x-2.6;a.st=b.st='sigue';a.cd=b.cd=3}");S(20)
+J("()=>{const c=__S.lib().cam0;c.z=8;c.y=1.6;__S.paso(1e-6);__S.dibuja()}");g.screenshot(path='/tmp/s_g1.png')
+J("()=>{__S.empieza(0,1);const L=__S.lib();L.P.x=54;L.cam0.x=56}");S(150);J("()=>{for(const e of __S.lib().E){e.cd=3}const c=__S.lib().cam0;c.z=11;c.y=2;c.x=60;__S.paso(1e-6);__S.dibuja()}");g.screenshot(path='/tmp/s_g2.png');print(J("JSON.stringify(__S.info())"))
+J("()=>{__S.empieza(0,2);const L=__S.lib();L.P.x=92;L.cam0.x=94}");S(200);F('g3');J("()=>{__S.empieza(6,1);const L=__S.lib();L.P.x=55;L.cam0.x=57}");S(170);F('g4');b.close();p.stop()

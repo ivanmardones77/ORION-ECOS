@@ -1,0 +1,8 @@
+import {MeshoptSimplifier as S} from 'meshoptimizer';import fs from 'fs';
+/* reduce el kit de Neo Alba conservando su silueta; salida: Uint16 posiciones por material */
+const d=fs.readFileSync('/home/claude/v2plx/assets/v157/neo/kit.glb'),n=d.readUInt32LE(12),j=JSON.parse(d.slice(20,20+n)),bin=d.slice(28+n);await S.ready;
+const get=a=>{const A=j.accessors[a],v=j.bufferViews[A.bufferView],o=(v.byteOffset||0)+(A.byteOffset||0),c={SCALAR:1,VEC2:2,VEC3:3}[A.type],K={5126:Float32Array,5125:Uint32Array,5123:Uint16Array}[A.componentType];return new K(bin.buffer.slice(bin.byteOffset+o,bin.byteOffset+o+A.count*c*K.BYTES_PER_ELEMENT));};
+const out=[];let t0=0,t1=0;
+j.meshes.forEach((m,mi)=>{for(const p of m.primitives){const pos=get(p.attributes.POSITION),ix=new Uint32Array(get(p.indices));/* suelda por posición */const map=new Map(),q=[],re=new Uint32Array(pos.length/3);for(let i=0;i<re.length;i++){const k=[0,1,2].map(c=>Math.round(pos[i*3+c]*4000)).join();if(!map.has(k)){map.set(k,q.length/3);q.push(pos[i*3],pos[i*3+1],pos[i*3+2]);}re[i]=map.get(k);}
+ const w=new Float32Array(q),I=ix.map(i=>re[i]);const obj=+process.argv[2];const[r,e]=S.simplifySloppy?S.simplify(I,w,3,Math.max(36,Math.floor(I.length*obj/3)*3),.02,['Prune']):[I,0];t0+=I.length/3;t1+=r.length/3;const f=[];for(const i of r)f.push(w[i*3],w[i*3+1],w[i*3+2]);console.log(mi,j.materials[p.material].name,I.length/3,'->',r.length/3,e.toFixed(4));out.push({mi,f});}});
+console.log(t0,t1);const h=Buffer.alloc(4*(1+out.length));h.writeUInt32LE(out.length,0);out.forEach((o,i)=>h.writeUInt32LE(o.f.length/9,4+4*i));const b=new Int16Array(out.flatMap(o=>o.f.map(v=>Math.round(v*30000))));fs.writeFileSync('../sala/a/kit.bin',Buffer.concat([h,Buffer.from(b.buffer)]));

@@ -1,0 +1,10 @@
+import * as T from 'three';import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+window.go=async()=>{const g=await new GLTFLoader().loadAsync('cuerpo.glb'),R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(1600,1000);document.body.appendChild(R.domElement);
+ const sc=new T.Scene();sc.background=new T.Color(0x223344);sc.add(new T.HemisphereLight(0xffffff,0x444444,1));const dl=new T.DirectionalLight(0xffffff,1);dl.position.set(3,5,8);sc.add(dl);
+ const P=new T.Group(),Q=new T.Group();P.add(Q);Q.add(g.scene);Q.rotation.x=-Math.PI/2;P.rotation.y=Math.PI/2;sc.add(P);
+ const mx=new T.AnimationMixer(g.scene),H=g.scene.getObjectByName('hand_r'),Hl=g.scene.getObjectByName('hand_l'),out={bones:!!H};
+ const ax=(c,x,y,z)=>{const m=new T.Mesh(new T.BoxGeometry(.02+Math.abs(x)*.6,.02+Math.abs(y)*.6,.02+Math.abs(z)*.6),new T.MeshBasicMaterial({color:c}));m.position.set(x*.3,y*.3,z*.3);H.add(m)};ax(0xff0000,1,0,0);ax(0x00ff00,0,1,0);ax(0x0000ff,0,0,1);
+ const cam=new T.OrthographicCamera(-1.6,1.6,1.9,-.1,-10,10);
+ for(const n of['Sword_Regular_A','Sword_Regular_B','Sword_Regular_C','Sword_Heavy_Combo','Sword_Dash','Zombie_Scratch','Roll','Jump_Start']){const c=T.AnimationClip.findByName(g.animations,n);mx.stopAllAction();mx.clipAction(c).play();let pv=null,L=[];const p=new T.Vector3(),q=new T.Vector3();for(let t=0;t<c.duration;t+=1/30){mx.setTime(t);sc.updateMatrixWorld(true);(n[0]=='Z'?Hl:H).getWorldPosition(p);if(pv)L.push(Math.round(p.distanceTo(pv)*30*10)/10);pv=p.clone();}out[n]=L.join(' ')}
+ R.autoClear=false;R.clear();const S=[['Sword_Idle',.1],['Sword_Regular_A',.1],['Sword_Regular_A',.25],['Sword_Regular_A',.42],['Sword_Regular_B',.2],['Sword_Regular_B',.5],['Sword_Regular_C',.5],['Pistol_Aim_Neutral',.1],['Pistol_Aim_Up',.1],['Sprint_Loop',.2],['Roll',.5],['Zombie_Walk_Fwd_Loop',.3]];
+ S.forEach(([n,t],i)=>{mx.stopAllAction();mx.clipAction(T.AnimationClip.findByName(g.animations,n)).play();mx.setTime(t);const x=i%4*400,y=(2-Math.floor(i/4))*333;R.setViewport(x,y,400,333);R.setScissor(x,y,400,333);R.setScissorTest(true);R.render(sc,cam)});return out}

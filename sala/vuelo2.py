@@ -1,0 +1,17 @@
+# Brasa: teclado real, táctil, muerte y reintento, cambio de fase, fugas
+exec(open('prueba.py').read().split("    S(30);F('menu')")[0].replace("with sync_playwright() as p:","p=sync_playwright().start()\nif 1:"))
+J=lambda c,a=None:g.evaluate(c,a);er=[];g.on("pageerror",lambda e:er.append(str(e.stack)[:400]))
+g.screenshot(path='/tmp/menu.png')
+S=lambda n:J("n=>{for(let i=0;i<n;i++)__S.paso(1/60)}",n)
+pos=lambda:J("()=>{const L=__S.lib();return [+L.B.rx.toFixed(1),+L.P.y.toFixed(1),L.P.hp,L.B.cad]}")
+J("()=>__S.empieza(4,0)");S(60)
+for k in['KeyW','KeyS','ArrowUp','KeyA','KeyD']:
+    a=pos();g.keyboard.down(k);S(20);g.keyboard.up(k);print(k,a,'->',pos());S(8)
+S(20);g.keyboard.press('KeyJ');S(12);print('J',pos())
+print('pausa');g.keyboard.press('Escape');S(5);d=J("__S.lib().B.dist");S(30);print(J("__S.e.estado"),J("__S.lib().B.dist")-d);g.keyboard.press('Escape')
+r=J("()=>{const S=__S,o=[];S.empieza(4,0);S.lib().P.hp=1;S.lib().B.hiere(9,1);let u='';for(let i=0;i<900;i++){S.paso(1/60);if(S.e.estado!==u){u=S.e.estado;o.push(i+':'+u);}}return o}");print('muerte',r)
+g.wait_for_timeout(3500);J('__S.dibuja()');print(J('__S.e.estado'));g.screenshot(path='/tmp/muerto.png');g.keyboard.press('Enter');S(40);print('reintento',J("()=>{const L=__S.lib();return [__S.e.estado,L.P.hp,L.B&&Math.round(L.B.dist),L.niv.id]}"))
+print('control',J("()=>{const S=__S;S.empieza(4,0);S.lib().B.dist=800;S.paso(1/60);S.empieza(4,0,1);const a=S.lib().B.dist,i=S.lib().B.i;S.empieza(4,0);return [a,i,S.lib().B.dist]}"))
+print('otra',J("()=>{const S=__S;S.empieza(0,0);for(let i=0;i<120;i++)S.paso(1/60);S.dibuja();const L=S.lib();return [!!L.B,L.P.st,L.P.y.toFixed(1),document.body.className]}"))
+print('fugas',J("()=>{const S=__S,o=[];for(let k=0;k<4;k++){S.empieza(4,0);for(let i=0;i<600;i++){if(i%9==0)S.press('sable');S.paso(1/60);if(i%200==0)S.dibuja()}const m=(S.R||S.lib().R||{info:{memory:{}}}).info.memory;o.push([m.geometries,m.textures])}return o}"))
+print(er[:3]);b.close();p.stop()

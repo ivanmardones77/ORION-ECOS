@@ -1,0 +1,13 @@
+exec(open('prueba.py').read().split("    S(30);F('menu')")[0].replace("with sync_playwright() as p:","p=sync_playwright().start()\nif 1:"))
+J=lambda c,a=None:g.evaluate(c,a)
+def hasta(c,n=1500):
+    return J("a=>{for(let i=0;i<a[1];i++){__S.paso(1/60);const L=__S.lib();L.P.inv=.5;L.P.fl=0;if(eval(a[0]))return i}return -1}",[c,n])
+def ini(n):J("n=>{__S.empieza(n,2);const L=__S.lib();L.P.x=L.niv.arenas[2].a+7;L.cam0.x=L.P.x}",n)
+ini(1);S(150);F('j0');print(hasta("L.E[0]?.J.e==='golpe'&&L.E[0].J.man.some(m=>m.st==='suelo')"));S(3);F('j1')
+print(hasta("L.E[0]?.J.e==='barrido'&&L.E[0].J.man.some(m=>m.st==='corre'&&m.t>.25)"));F('j2');print(hasta("L.E[0]?.J.e==='rayo'&&L.E[0].J.t>1.9"));F('j3')
+J("()=>{const L=__S.lib();L.E[0].J.hp=1;L.E[0].J.dano(L.E[0],50,1,{})}");J("__S.lib().P.inv=9e9");S(150);F('j4');S(150);F('j5');print(J("JSON.stringify(__S.e)")[:200])
+ini(2);S(150);J("()=>{const L=__S.lib(),[a,b]=L.E;a.x=L.P.x+3;b.x=L.P.x-3}");S(12);F('j6');print(hasta("L.E.some(e=>e.st==='ataca')"));F('j7')
+ini(4);J("__S.lib().P.inv=2.4");S(140);print(hasta("L.E.some(e=>e.st==='apunta'&&e.n>2)",4000));F('j8');print(hasta("L.E.some(e=>e.st==='salta'&&e.t>.4)",4000));F('j9')
+J("()=>{const L=__S.lib(),e=L.E[0];e.hp=e.d.hp*.5;__S.K.KeyD=0;e.x=L.P.x+1.5;e.st='sigue';L.P.dir=1;__S.press('sable')}");S(60);F('j10');print(J("JSON.stringify(__S.e.E)"))
+J("()=>{__S.empieza(0,1);const L=__S.lib();L.P.x=53;L.cam0.x=56}");S(150);J("()=>{for(const e of __S.lib().E)e.hp=0,e.st='muerto',e.t=9}");print(hasta("L.E.some(e=>e.tipo==='tirador'&&e.st==='apunta'&&e.n>1)"));F('j11')
+b.close();p.stop()

@@ -1,0 +1,12 @@
+{
+  "name": "orion-ecos",
+  "private": true,
+  "scripts": {
+    "build": "bash sala/haz.sh"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "meshoptimizer": "1.3.0",
+    "three": "0.149.0"
+  }
+}

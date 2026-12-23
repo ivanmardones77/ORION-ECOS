@@ -1,0 +1,13 @@
+# panel de mejoras: teclado, clic, efectos, reintento, cartel de la arena
+exec(open('corre.py').read().split("BOT=")[0]);J=lambda c,a=None:g.evaluate(c,a);er=[];g.on("pageerror",lambda e:er.append(str(e.stack)[:500]))
+J("()=>{__S.pon({dif:1});__S.empieza(0,0);for(let i=0;i<40;i++)__S.paso(1/60);__S.dibuja();__S.ofrece()}");g.wait_for_timeout(500);g.screenshot(path='/tmp/j0.png')
+print('para el juego',J("()=>{const x=__S.e.t;__S.paso(1/60);return [__S.e.estado,__S.e.t===x]}"))
+g.keyboard.press('ArrowRight');print('foco',J("()=>document.activeElement.dataset.i"));g.keyboard.press('Space');print('elegida',J("()=>[__S.e.estado,JSON.stringify(__S.bu())]"))
+J("()=>__S.ofrece()");g.keyboard.press('Digit3');print('antes de .35 s no elige',J("()=>__S.e.estado"));g.wait_for_timeout(450);g.locator('#ops button').nth(0).click();print('clic',J("()=>[__S.e.estado,JSON.stringify(__S.bu())]"))
+D="""(b)=>{const S=__S;S.empieza(0,0);S.bu(b);const P=S.lib().P;P.x=40;P.y=0;const e=S.nace('guardia',41.5);for(let i=0;i<45;i++)S.paso(1/60);e.cd=99;const h=e.hp;S.API.dana(e,20,1,{});const s=h-e.hp,h2=e.hp;S.API.dana(e,10,1,{tiro:1});const t=h2-e.hp;P.hp=60;P.inv=0;S.API.hiere(20,1);const c=60-P.hp;P.hp=60;e.hp=1;e.st='sigue';S.API.dana(e,20,1,{});const v=P.hp-60;P.hp=5;P.inv=0;S.API.hiere(50,1);return {sable:+s.toFixed(1),tiro:+t.toFixed(1),recibe:+c.toFixed(1),cura:v,vida:P.hp,st:P.st}}"""
+print('sin',J(D,{}));print('con',J(D,dict(filo=1,tiro=1,coraza=1,sangre=1,vida=1)))
+D2="""(b)=>{const S=__S;S.empieza(0,0);S.bu(b);const P=S.lib().P;P.x=36;P.y=0;S.K.KeyD=1;for(let i=0;i<30;i++)S.paso(1/60);const x=P.x;for(let i=0;i<60;i++)S.paso(1/60);const v=P.x-x;S.K.KeyD=0;let m=0;P.x=41;P.vx=0;S.K.Space=1;for(let k=0;k<4;k++){S.press('salto');for(let i=0;i<22;i++){S.paso(1/60);m=Math.max(m,P.y);}}S.K.Space=0;return [+v.toFixed(2),+m.toFixed(2)]}"""
+print('corre y salta',J(D2,{}),J(D2,dict(botas=1,salto=1)))
+J("()=>{__S.empieza(7,0);for(let i=0;i<120;i++)__S.paso(1/60);__S.pon({hp:1});__S.lib().P.inv=0;__S.API.hiere(50,1);for(let i=0;i<30;i++)__S.paso(1/60)}");g.wait_for_timeout(1900);J("()=>__S.dibuja()");g.screenshot(path='/tmp/j1.png');J("()=>document.querySelector('#car .g').click()");print('de nuevo',J("()=>[__S.e.estado,__S.lib().niv.id,JSON.stringify(__S.bu())]"))
+g.set_viewport_size({'width':780,'height':360});J("()=>{for(let i=0;i<10;i++)__S.paso(1/60);__S.dibuja();__S.ofrece()}");g.wait_for_timeout(300);g.screenshot(path='/tmp/j2.png');J("()=>{__S.elige(0)}");g.set_viewport_size({'width':1280,'height':720});J("()=>{[...document.querySelectorAll('.men')][0].click()}");g.wait_for_timeout(200);g.screenshot(path='/tmp/j3.png')
+print(er);b.close();p.stop()
