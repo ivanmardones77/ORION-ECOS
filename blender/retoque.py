@@ -2,7 +2,7 @@
 import bpy,bmesh,numpy as np
 from mathutils import Vector
 from mathutils.kdtree import KDTree
-o=bpy.data.objects['Orion'];me=o.data;assert len(me.vertices)==21733,'ya retocado';N0=20625;M0=13159
+ORI='Orion' in bpy.data.objects;o=bpy.data.objects['Orion' if ORI else 'Ada'];me=o.data;assert not me.get('guantes'),'ya retocado';me['guantes']=1;N0=len(me.vertices)-1108;M0=13159   # las manos del maniquí son los últimos 1108 vértices
 V=np.empty(len(me.vertices)*3);me.vertices.foreach_get('co',V);V=V.reshape(-1,3);GN=[g.name for g in o.vertex_groups];W=np.zeros((len(V)-N0,len(GN)))
 for i in range(N0,len(V)):
     for g in me.vertices[i].groups:W[i-N0,g.group]=g.weight
@@ -10,7 +10,7 @@ H=V[N0:].copy();dom=np.array(GN)[W.argmax(1)]
 # separa los dedos mientras se funden (si no, corazón y anular se sueldan); luego vuelven a su sitio
 SEP=np.array([{'index':-.004,'middle':-.0025,'ring':.0025,'pinky':.004}.get(g.split('_')[0],0) for g in GN])*(1 if H[dom=='pinky_02_l'][:,1].mean()>H[dom=='index_02_l'][:,1].mean() else -1);H[:,1]+=W@SEP
 # ---- flequillo: mechones 0-7, más corto cuanto más al lado
-for k,(q,atras) in {0:(.96,0),1:(.95,0),2:(.92,.004),3:(.88,.014),4:(.84,.026),5:(1,0),6:(.9,.01),7:(.84,.026)}.items():
+for k,(q,atras) in {0:(.96,0),1:(.95,0),2:(.92,.004),3:(.88,.014),4:(.84,.026),5:(1,0),6:(.9,.01),7:(.84,.026)}.items() if ORI else ():
     a=M0+77*k;v=V[a:a+77];z0=1.722;d=np.clip(z0-v[:,2],0,None);t=d/d.max();v[:,2]+=d*(1-q);v[:,1]+=atras*t
 me.vertices.foreach_set('co',V.ravel())
 # ---- guantes
