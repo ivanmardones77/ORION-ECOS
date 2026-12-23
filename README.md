@@ -29,6 +29,7 @@ Genera `index.html`, el juego entero en un solo archivo. Es la página publicada
 | `sala/a/` | Arte, modelos y sonido que usa el juego |
 | `sala/*.py` | Pruebas con jugador automático y recorte de láminas |
 | `build/` | Conversión de los modelos 3D |
+| `blender/` | Orion en 3D: `Orion_Ecos.blend`, cómo se genera y `trae.py`, que lleva un .blend retocado al juego |
 
 ## Probar
 

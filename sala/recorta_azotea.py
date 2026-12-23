@@ -16,4 +16,4 @@ W('azo_tapas',at,88)
 c=L('07_cabeza_orion_3vistas_v02.png');d=np.abs(c.astype(int)-c[8:40,8:40].reshape(-1,3).mean(0)).max(2);m=(d>38).astype(np.uint8);m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((9,9)));n,_,st,_=cv2.connectedComponentsWithStats(m);S=sorted([s for s in st[1:] if s[4]>40000],key=lambda s:s[0]);print([tuple(s[:4]) for s in S]);hd=np.zeros((512,1536,3),np.uint8);K=[]
 for i,(X,Y,w,H,_) in enumerate(S[:3]):
     p=c[Y:Y+H,X:X+w].copy();q=cv2.erode(m[Y:Y+H,X:X+w],np.ones((7,7)));dist,lab=cv2.distanceTransformWithLabels(1-q,cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL);idx=np.zeros(lab.max()+1,int);ys,xs=np.where(q);idx[lab[ys,xs]]=ys*w+xs;p=p.reshape(-1,3)[idx[lab]].reshape(H,w,3);k=512/max(w,H);p=z(p,int(w*k),int(H*k));hd[:p.shape[0],i*512:i*512+p.shape[1]]=p;K.append([i/3,0,p.shape[1]/1536,p.shape[0]/512])
-W('azo_cabeza',hd,88);json.dump({'tapas':J,'cabeza':K},open('a/azo.json','w'))
+json.dump({'tapas':J,'cabeza':K},open('a/azo.json','w'))

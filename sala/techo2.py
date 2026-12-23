@@ -17,6 +17,6 @@ J("()=>{const S=__S,B=S.lib().B;const e=B.E.find(e=>e.tipo==='pesado');B.dana(e,
 for i in range(12):S(60)
 print('final',J("__S.e.estado"))
 print('control',J("()=>{const S=__S;S.empieza(5,0);S.lib().B.pc=1;S.lib().P.hp=1;S.lib().B.hiere(50,0);return S.e.estado}"));g.wait_for_timeout(400);S(60);g.wait_for_timeout(2200);print(J("__S.e.estado"));g.keyboard.press('Enter');S(60);print('sigue',J("()=>[__S.e.estado,__S.lib().B.ar,__S.lib().P.x,__S.lib().P.hp]"))
-print('otra',J("()=>{const S=__S;S.empieza(0,0);for(let i=0;i<120;i++)S.paso(1/60);S.dibuja();const L=S.lib();return [!!L.B,L.P.st,L.P.c.cara.visible,L.P.y]}"));g.screenshot(path='/tmp/a9.png')
+print('otra',J("()=>{const S=__S;S.empieza(0,0);for(let i=0;i<120;i++)S.paso(1/60);S.dibuja();const L=S.lib();return [!!L.B,L.P.st,L.P.c.raiz.visible,L.P.y]}"));g.screenshot(path='/tmp/a9.png')
 print('fugas',J("()=>{const S=__S,o=[];for(let k=0;k<4;k++){S.empieza(5,0);for(let i=0;i<500;i++){S.paso(1/60);if(i%160==0)S.dibuja()}const i=S.info();o.push([i.g,i.tx,i.c,i.t])}return o}"))
 print(er[:3]);b.close();p.stop()
