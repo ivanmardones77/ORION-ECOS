@@ -4,6 +4,8 @@ Juego de acción en Three.js, pensado como DLC de ORION. Siete fases y una arena
 
 **Jugar:** https://ivanmardones77.github.io/ORION-ECOS/
 
+Con `#historia` sigue por la primera fase sin superar y con `#fase-0` … `#fase-7` abre esa fase (así entra la portada de ORION).
+
 ## Construir
 
 ```bash
