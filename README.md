@@ -51,4 +51,5 @@ Los guiones `recorta_*.py`, `pinta_*.py` y los de `build/` parten de las lámina
 - Armadura de las gemelas y de los soldados del Coro: a partir de [Modural Robot Mecha Chimera Dyan](https://sketchfab.com/3d-models/modural-robot-mecha-chimera-dyan-high-poly-mesh-becc5efade0048f2bcd6f9daf934ccd7), de ChamberSu1996, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), modificada.
 - Cuerpos y animaciones: Universal Animation Library 1 y 2, de Quaternius, CC0.
 - Andares del mecha de Orion: hechos con gait-motion, licencia MIT (`licencias/gait-motion-LICENSE.txt`).
+- Efectos de sonido nuevos: hechos en Estudio con [MOSS-SoundEffect v2.0](https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0), licencia Apache 2.0.
 - [Three.js](https://threejs.org/), licencia MIT.
