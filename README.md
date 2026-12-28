@@ -27,6 +27,7 @@ Genera `index.html`, el juego entero en un solo archivo. Es la página publicada
 | `sala/brasa.js`, `ciudad.js`, `naves.js` | Neo Alba, el vuelo |
 | `sala/azotea.js` | Azoteas, vista desde arriba |
 | `sala/cuerpo.js`, `mecha.js`, `jefes.js` | Personajes y animación |
+| `sala/mecha3d.js` | El mecha de Orion en 3D, en el duelo |
 | `sala/imagen.js`, `fx.js` | Imagen y efectos |
 | `sala/a/` | Arte, modelos y sonido que usa el juego |
 | `sala/*.py` | Pruebas con jugador automático y recorte de láminas |
@@ -49,4 +50,5 @@ Los guiones `recorta_*.py`, `pinta_*.py` y los de `build/` parten de las lámina
 
 - Armadura de las gemelas y de los soldados del Coro: a partir de [Modural Robot Mecha Chimera Dyan](https://sketchfab.com/3d-models/modural-robot-mecha-chimera-dyan-high-poly-mesh-becc5efade0048f2bcd6f9daf934ccd7), de ChamberSu1996, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), modificada.
 - Cuerpos y animaciones: Universal Animation Library 1 y 2, de Quaternius, CC0.
+- Andares del mecha de Orion: hechos con gait-motion, licencia MIT (`licencias/gait-motion-LICENSE.txt`).
 - [Three.js](https://threejs.org/), licencia MIT.
